@@ -1,16 +1,16 @@
 # Paper Renamer
 
-ÅúÁ¿É¨Ãèµ±Ç°ÎÄ¼ş¼ĞµÄ PDF£¬×Ô¶¯ÌáÈ¡ DOI/ÌâÄ¿/×÷Õß/Äê·İ²¢ÖØÃüÃûÎª¡°×÷Õß_Äê·İ_±êÌâ_ÆÚ¿¯.pdf¡±¡£Ä¬ÈÏÌø¹ıÒÑ¾­·ûºÏ¸ñÊ½µÄÎÄ¼ş¡£×÷Õß£ºJonway¡£
+æ‰¹é‡æ‰«æå½“å‰æ–‡ä»¶å¤¹çš„ PDFï¼Œè‡ªåŠ¨æå– DOI/é¢˜ç›®/ä½œè€…/å¹´ä»½å¹¶é‡å‘½åä¸ºâ€œä½œè€…_å¹´ä»½_æ ‡é¢˜_æœŸåˆŠ.pdfâ€ã€‚é»˜è®¤è·³è¿‡å·²ç»ç¬¦åˆæ ¼å¼çš„æ–‡ä»¶ã€‚ä½œè€…ï¼šJonwayã€‚
 
-## ¿ìËÙÊ¹ÓÃ£¨Windows Ãâ°²×°£©
-- ÔÚ Releases ÏÂÔØ×îĞÂµÄ `rename_pdf.exe`£¨ÒÑ´ò°üËùĞè DLL ºÍ `pdf2doi` ÅäÖÃ£©¡£
-- °Ñ `rename_pdf.exe` ¸´ÖÆµ½ĞèÒª´¦ÀíµÄÎÄ¼ş¼Ğ£¬Ë«»÷ÔËĞĞ»òÔÚ¸ÃÄ¿Â¼Ö´ĞĞ `.\rename_pdf.exe`¡£
-- ÈçĞè´úÀí»òĞŞ¸Ä·Ö¸ô·û£¬ÔÚÍ¬Ä¿Â¼´´½¨ `config.ini`£¨¿É²Î¿¼ `config.example.ini`£©¡£¹Ø¼ü×Ö¶Î£º`separator`£¨·Ö¸ô·û£©£¬`use_proxy` (`yes/no`)£¬`proxy_url`£¬`timeout`£¨Ãë£©¡£
+## å¿«é€Ÿä½¿ç”¨ï¼ˆWindows å…å®‰è£…ï¼‰
+- åœ¨ Releases ä¸‹è½½æœ€æ–°çš„ `rename_pdf.exe`ï¼ˆå·²æ‰“åŒ…æ‰€éœ€ DLL å’Œ `pdf2doi` é…ç½®ï¼‰ã€‚
+- æŠŠ `rename_pdf.exe` å¤åˆ¶åˆ°éœ€è¦å¤„ç†çš„æ–‡ä»¶å¤¹ï¼ŒåŒå‡»è¿è¡Œæˆ–åœ¨è¯¥ç›®å½•æ‰§è¡Œ `.\rename_pdf.exe`ã€‚
+- å¦‚éœ€ä»£ç†æˆ–ä¿®æ”¹åˆ†éš”ç¬¦ï¼Œåœ¨åŒç›®å½•åˆ›å»º `config.ini`ï¼ˆå¯å‚è€ƒ `config.example.ini`ï¼‰ã€‚å…³é”®å­—æ®µï¼š`separator`ï¼ˆåˆ†éš”ç¬¦ï¼‰ï¼Œ`use_proxy` (`yes/no`)ï¼Œ`proxy_url`ï¼Œ`timeout`ï¼ˆç§’ï¼‰ã€‚
 
-## ´ÓÔ´Âë¹¹½¨
-> ĞèÒª Python 3.9+¡¢PowerShell¡¢`pip install -r requirements.txt`¡£Èç¹ûÊ¹ÓÃ conda/Anaconda£¬PyInstaller ¿ÉÄÜÂ©µôÄ³Ğ© DLL£¬¿ÉÓÃÏÂ·½¡°ÍêÕû´ò°ü¡±ÃüÁî¡£
+## ä»æºç æ„å»º
+> éœ€è¦ Python 3.9+ã€PowerShellã€`pip install -r requirements.txt`ã€‚å¦‚æœä½¿ç”¨ conda/Anacondaï¼ŒPyInstaller å¯èƒ½æ¼æ‰æŸäº› DLLï¼Œå¯ç”¨ä¸‹æ–¹â€œå®Œæ•´æ‰“åŒ…â€å‘½ä»¤ã€‚
 
-1) °²×°ÒÀÀµ
+1) å®‰è£…ä¾èµ–
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\activate
@@ -18,7 +18,7 @@ pip install -U pip
 pip install -r requirements-dev.txt
 ```
 
-2) »ù´¡´ò°ü£¨´ó¶àÊı·Ç conda »·¾³¿ÉÓÃ£©
+2) åŸºç¡€æ‰“åŒ…ï¼ˆå¤§å¤šæ•°é conda ç¯å¢ƒå¯ç”¨ï¼‰
 ```powershell
 pyinstaller --onefile --noconfirm --hidden-import pyexpat \
   --add-data "$(python - <<'PY'
@@ -28,7 +28,7 @@ PY);pdf2doi" \
   --name rename_pdf rename_script.py
 ```
 
-3) Èç¹ûÓöµ½È±ÉÙ DLL£¨pyexpat/ssl/lzma/bz2/ffi/tk£©£¬¿ÉÊ¹ÓÃ¡°ÍêÕû´ò°ü¡±Ê¾Àı£¨ÊÊÅä conda£©£º
+3) å¦‚æœé‡åˆ°ç¼ºå°‘ DLLï¼ˆpyexpat/ssl/lzma/bz2/ffi/tkï¼‰ï¼Œå¯ä½¿ç”¨â€œå®Œæ•´æ‰“åŒ…â€ç¤ºä¾‹ï¼ˆé€‚é… condaï¼‰ï¼š
 ```powershell
 $BIN=(python - <<'PY'
 import sys, pathlib
@@ -51,10 +51,10 @@ pyinstaller --onefile --noconfirm --hidden-import pyexpat \
   --add-binary "$BIN\tk86t.dll;." \
   --name rename_pdf rename_script.py
 ```
-´ò°ü²úÎïÎ»ÓÚ `dist/rename_pdf.exe`¡£
+æ‰“åŒ…äº§ç‰©ä½äº `dist/rename_pdf.exe`ã€‚
 
-## ÅäÖÃ
-`config.ini`£¨Óë exe »ò½Å±¾·ÅÍ¬Ò»Ä¿Â¼£©£º
+## é…ç½®
+`config.ini`ï¼ˆä¸ exe æˆ–è„šæœ¬æ”¾åŒä¸€ç›®å½•ï¼‰ï¼š
 ```ini
 [Settings]
 separator=_
@@ -62,14 +62,10 @@ use_proxy=yes
 proxy_url=http://127.0.0.1:7890
 timeout=20
 ```
-¹Ø±Õ´úÀí£º`use_proxy=no`¡£
+å…³é—­ä»£ç†ï¼š`use_proxy=no`ã€‚
 
-## ¿ª·¢ÌáÊ¾
-- Ô´ÂëÈë¿Ú£º`rename_script.py`
-- ÔËĞĞµ÷ÊÔ£º`python rename_script.py`£¨Ê¹ÓÃµ±Ç°¹¤×÷Ä¿Â¼É¨Ãè PDF£©
-- ÒÀÀµ£º`requests`¡¢`pdf2doi`
-- Ğí¿ÉÖ¤£ºMIT£¨Jonway£©
-
-## ·¢ĞĞ½¨Òé
-- GitHub Release ¸½ÉÏ `rename_pdf.exe`£¨»ò zip£©£¬ÔÚËµÃ÷ÖĞ¸´ÖÆ¡°¿ìËÙÊ¹ÓÃ¡±ºÍ¡°ÅäÖÃ¡±¡£
-- °æ±¾ºÅÓë±ä¸ü¼ÇÂ¼Çë¸üĞÂ `CHANGELOG.md`¡£
+## å¼€å‘æç¤º
+- æºç å…¥å£ï¼š`rename_script.py`
+- è¿è¡Œè°ƒè¯•ï¼š`python rename_script.py`ï¼ˆä½¿ç”¨å½“å‰å·¥ä½œç›®å½•æ‰«æ PDFï¼‰
+- ä¾èµ–ï¼š`requests`ã€`pdf2doi`
+- è®¸å¯è¯ï¼šMITï¼ˆJonwayï¼‰
