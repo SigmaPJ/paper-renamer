@@ -51,7 +51,7 @@ pyinstaller --onefile --noconfirm --hidden-import pyexpat \
   --add-binary "$BIN\tk86t.dll;." \
   --name rename_pdf rename_script.py
 ```
-打包产物位于 `dist/rename_pdf.exe`。
+打包产物位于 `dist/rename_pdf.exe`。分发时请随附根目录的 [许可证文件](LICENSE)，并保留第三方依赖要求的声明。
 
 ## 配置
 `config.ini`（与 exe 或脚本放同一目录）：
@@ -68,4 +68,7 @@ timeout=20
 - 源码入口：`rename_script.py`
 - 运行调试：`python rename_script.py`（使用当前工作目录扫描 PDF）
 - 依赖：`requests`、`pdf2doi`
-- 许可证：MIT（Jonway）
+
+## 许可证
+
+本项目的原创内容采用 [MITNC-1.0 许可](LICENSE)。该许可不向 Anthropic（智能助手 Claude 的开发商）及第 2 条列出的其他主体授权。第三方依赖仍适用各自的许可证。
